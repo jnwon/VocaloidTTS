@@ -49,7 +49,8 @@ function main(processParam, envParam)
 	
 	date = os.date("%Y%m%d")
 	-- cmd = '$readfile = Get-Content $env:LOCALAPPDATA\\Yukarinette\\Logs\\log.'..date..'.log -Tail 2; $tokens = $readfile -split \'message=\'; Set-Content input.txt $tokens[1]; Get-Content input.txt | Set-Content input.utf8.txt -Encoding UTF8'
-	cmd = '$readfile = Get-Content $env:LOCALAPPDATA\\Yukarinette\\Logs\\log.'..date..'.log -Tail 2; $tokens = $readfile -split \'message=\'; Set-Content input.txt $tokens[1] -Encoding UTF8'
+	-- cmd = '$readfile = Get-Content $env:LOCALAPPDATA\\Yukarinette\\Logs\\log.'..date..'.log -Tail 2; $tokens = $readfile -split \'message=\'; Set-Content input.txt $tokens[1] -Encoding UTF8'
+	cmd = '$readfile = Get-Content $env:LOCALAPPDATA\\Yukarinette\\Logs\\log.'..date..'.log -Tail 2; $tokens = $readfile -split \'message=\'; [System.IO.File]::WriteAllText(\'input.txt\', $tokens[1])'
 	os.execute('powershell '..cmd)
 	os.execute("open_jtalk.exe -m mei/mei_normal.htsvoice -x dic -ow output.wav -ot analyzed.txt input.txt")
 	-- os.execute('powershell "Get-Content analyzed.txt | Set-Content analyzed.utf8.txt -Encoding UTF8"')
@@ -263,6 +264,6 @@ function main(processParam, envParam)
 	end
 
 	outFile, errMsg = io.open(envParam.scriptDir..'\\input.txt', "a")
-	if (outFile) then outFile:write(os.date(posTick)) end
+	if (outFile) then outFile:write('\n'..os.date(posTick)) end
 	
 end
